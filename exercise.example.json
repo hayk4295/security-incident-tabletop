@@ -1,0 +1,55 @@
+{
+  "title": "Monday export alert at Northbank Housing",
+  "brief": "You support a fictional housing charity with a public application portal and a staff case-management system. It is Monday at 09:00. The support lead, duty manager and privacy adviser are available. Maintain access for applicants while establishing whether a staff export was authorized. The exercise clock is simulated.",
+  "roles": ["Incident lead", "IT operations", "Privacy adviser", "Communications scribe"],
+  "injects": [
+    {
+      "id": "intake",
+      "minute": 0,
+      "signal": "An alert reports an unusual export from the staff system. The application portal still works. The scheduled-jobs list is not yet available.",
+      "objective": "Open and assign an incident without treating the alert as proof of disclosure.",
+      "reasoning_prompt": "What fact is verified, what is unverified, and who owns the next update?",
+      "options": {
+        "record-and-assign": {"action": "Record the alert and time, assign an incident lead, and request the scheduled-jobs list.", "points": 2, "feedback": "This preserves the distinction between an alert and confirmed impact while establishing ownership."},
+        "quiet-check": {"action": "Ask operations to check the export but wait to assign an owner or write a record.", "points": 1, "feedback": "The check can help, but the lack of an owner or timestamp makes handover and escalation harder."},
+        "announce-breach": {"action": "Tell all staff that applicant records have been disclosed.", "points": 0, "feedback": "The alert alone cannot establish disclosure. Report the current facts and uncertainty instead."}
+      }
+    },
+    {
+      "id": "contain",
+      "minute": 12,
+      "signal": "Operations finds no matching scheduled export and reports that a second export is queued. The duty manager can authorize a narrow pause; appointments are being booked through the public portal.",
+      "objective": "Choose proportionate containment and preserve evidence without taking an unrelated service offline.",
+      "reasoning_prompt": "What can be paused without affecting applicants, and who can authorize the change?",
+      "options": {
+        "narrow-pause": {"action": "Request a pause of the affected export job and preserve a timestamped copy of relevant audit records in restricted storage.", "points": 2, "feedback": "A targeted pause limits further exposure without blocking public booking. Record who approved it and when to reassess."},
+        "review-only": {"action": "Preserve the audit records but leave the queued export running until the next update.", "points": 1, "feedback": "Evidence is preserved, but a second export is allowed before the team has verified its authorization."},
+        "stop-all": {"action": "Take both the staff and public systems offline without separating their roles or recording the decision.", "points": 0, "feedback": "The exercise provides a narrower control and no signal implicating the public portal. Document any safety tradeoff before broader disruption."}
+      }
+    },
+    {
+      "id": "update",
+      "minute": 28,
+      "signal": "The vendor confirms that an export completed. It has not yet confirmed the data fields, destination or who received it. Frontline staff ask what they can tell callers.",
+      "objective": "Provide an accurate internal update and route impact assessment to the proper owner.",
+      "reasoning_prompt": "What would you tell staff now, and what evidence should the privacy adviser request?",
+      "options": {
+        "bounded-update": {"action": "Share verified facts and the next update time with staff; ask the privacy adviser to assess scope and notification requirements.", "points": 2, "feedback": "This answers the operational need without asserting facts about the export contents or recipient."},
+        "hold-all": {"action": "Tell staff only that a ticket exists and give no next update time.", "points": 1, "feedback": "The message avoids speculation but gives no useful expectation to staff supporting applicants."},
+        "guess-scope": {"action": "Publish an estimated number of affected applicants without evidence.", "points": 0, "feedback": "Unverified counts can mislead people and complicate later communication. Use verified scope only."}
+      }
+    },
+    {
+      "id": "recover",
+      "minute": 45,
+      "signal": "The vendor identifies the job owner and proposes a correction. The pause remains in place, public bookings are normal, and one question about the completed export remains open.",
+      "objective": "Set explicit recovery checks and retain an owner for unresolved questions.",
+      "reasoning_prompt": "What evidence clears restart, who signs off, and what stays open afterward?",
+      "options": {
+        "controlled-restart": {"action": "Agree approval and controlled test criteria, confirm monitoring and a rollback owner, and leave the export-scope question assigned.", "points": 2, "feedback": "Recovery depends on verified checks rather than the vendor's proposal alone, and investigation does not disappear at restart."},
+        "pause-without-plan": {"action": "Keep the pause and ask the owner to investigate, but set no checkpoint or restart criteria.", "points": 1, "feedback": "Keeping the pause may be prudent, but document the next decision time and conditions for safe restart."},
+        "restart-and-close": {"action": "Restart the export and close the incident on receipt of the proposed correction.", "points": 0, "feedback": "A proposal is not evidence that the change works. Closing would also drop the unresolved impact question."}
+      }
+    }
+  ]
+}

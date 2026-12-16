@@ -1,0 +1,6 @@
+[
+  {"inject": "intake", "choice": "record-and-assign", "at_minute": 2, "reason": "An alert and a working portal are verified. The duty manager is incident lead; we will check the job schedule before the next update."},
+  {"inject": "contain", "choice": "narrow-pause", "at_minute": 14, "reason": "The queued job can be paused separately. Ask the duty manager for approval and have operations record and restrict access to evidence."},
+  {"inject": "update", "choice": "hold-all", "at_minute": 34, "reason": "The privacy scope is unknown, so I did not give frontline staff any incident detail."},
+  {"inject": "recover", "choice": "controlled-restart", "at_minute": 49, "reason": "Operations verifies a controlled test and rollback readiness; the incident lead approves and the privacy adviser keeps ownership of the open export-scope inquiry."}
+]
